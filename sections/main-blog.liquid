@@ -1,0 +1,50 @@
+<section class="sn-blog sn-section" data-section-id="{{ section.id }}">
+  <div class="sn-page">
+    <header class="sn-blog__head">
+      <span class="sn-eyebrow">Journal</span>
+      <h1 class="sn-h1">{{ blog.title }}</h1>
+    </header>
+    <ul class="sn-blog__list">
+      {%- paginate blog.articles by 12 -%}
+        {%- for article in blog.articles -%}
+          <li class="sn-blog__item">
+            <a href="{{ article.url }}" class="sn-blog__link">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 800 | image_tag:
+                    class: 'sn-blog__img',
+                    loading: 'lazy',
+                    widths: '480,720,800,1200',
+                    alt: article.title | escape }}
+              {%- endif -%}
+              <div class="sn-blog__meta">
+                <small class="sn-eyebrow">{{ article.published_at | date: '%B %-d, %Y' }}</small>
+                <h2 class="sn-h3">{{ article.title }}</h2>
+                <p>{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</p>
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endpaginate -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-blog__head { margin-bottom: var(--sn-space-7); display: grid; gap: var(--sn-space-3); }
+.sn-blog__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sn-space-7); }
+.sn-blog__link {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--sn-space-5);
+  text-decoration: none;
+  color: inherit;
+}
+.sn-blog__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--sn-radius); }
+.sn-blog__meta { display: grid; gap: var(--sn-space-2); align-content: center; }
+.sn-blog__meta p { color: var(--sn-ink-soft); line-height: 1.6; }
+@media (max-width: 720px) { .sn-blog__link { grid-template-columns: 1fr; } }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Blog", "tag": "section" }
+{% endschema %}

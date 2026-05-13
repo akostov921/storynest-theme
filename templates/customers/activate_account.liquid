@@ -1,0 +1,12 @@
+<section class="sn-section">
+  <div class="sn-page sn-page--narrow sn-auth__inner">
+    <h1 class="sn-h1">Activate your account</h1>
+    <p>Pick a password to finish setting up your Storynest account.</p>
+    {%- form 'activate_customer_password' -%}
+      {{ form.errors | default_errors }}
+      <label>Password <input class="sn-input" name="customer[password]" type="password" required></label>
+      <label>Confirm <input class="sn-input" name="customer[password_confirmation]" type="password" required></label>
+      <button type="submit" class="sn-btn sn-btn--primary">Activate</button>
+    {%- endform -%}
+  </div>
+</section>

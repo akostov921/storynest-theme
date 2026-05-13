@@ -1,0 +1,25 @@
+<section class="sn-section">
+  <div class="sn-page sn-page--narrow">
+    <header><span class="sn-eyebrow">Account</span><h1 class="sn-h1">Addresses</h1></header>
+    {%- for address in customer.addresses -%}
+      <article class="sn-address">
+        <p>{{ address | format_address }}</p>
+        <a href="{{ address.url }}" class="sn-btn sn-btn--quiet">Edit</a>
+        <a href="{{ address.url }}" data-method="delete" class="sn-btn sn-btn--quiet">Delete</a>
+      </article>
+    {%- endfor -%}
+    {%- form 'customer_address', customer.new_address -%}
+      <h2 class="sn-h3" style="margin-top:2rem;">Add new</h2>
+      <label>First name <input class="sn-input" name="address[first_name]"></label>
+      <label>Last name <input class="sn-input" name="address[last_name]"></label>
+      <label>Address line 1 <input class="sn-input" name="address[address1]"></label>
+      <label>City <input class="sn-input" name="address[city]"></label>
+      <label>Country <input class="sn-input" name="address[country]"></label>
+      <button type="submit" class="sn-btn sn-btn--primary">Save</button>
+    {%- endform -%}
+  </div>
+</section>
+<style>
+  .sn-address { padding: 1rem 0; border-bottom: 1px solid var(--sn-line); }
+  label { display: grid; gap: 0.25rem; margin: 0.5rem 0; font-size: 0.875rem; color: var(--sn-ink-soft); }
+</style>

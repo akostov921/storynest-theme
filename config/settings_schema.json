@@ -1,0 +1,109 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Storynest",
+    "theme_version": "1.0.0",
+    "theme_author": "Storynest",
+    "theme_documentation_url": "https://storynest.example/docs",
+    "theme_support_url": "https://storynest.example/support"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Logo & favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width (px)",
+        "min": 60,
+        "max": 220,
+        "step": 5,
+        "default": 130
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon (32×32 or 64×64)"
+      },
+      {
+        "type": "header",
+        "content": "Brand colors"
+      },
+      {
+        "type": "color",
+        "id": "color_theme",
+        "label": "Theme color (used for theme-color meta)",
+        "default": "#faf5eb"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "fonts_skip",
+        "label": "Skip Google Fonts (load locally)",
+        "default": false,
+        "info": "Disable Google Fonts loading if you self-host."
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_cart_count",
+        "label": "Show cart count badge on header icon",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Page max-width"
+      },
+      {
+        "type": "range",
+        "id": "page_max",
+        "label": "Max content width (px)",
+        "min": 1100,
+        "max": 1600,
+        "step": 20,
+        "default": 1380
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "X / Twitter URL"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube URL"
+      }
+    ]
+  }
+]

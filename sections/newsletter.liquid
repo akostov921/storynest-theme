@@ -1,0 +1,116 @@
+<section class="sn-news sn-section sn-scheme--{{ section.settings.scheme | default: 'accent' }}" data-section-id="{{ section.id }}">
+  <div class="sn-page sn-news__grid">
+    <div class="sn-news__copy sn-reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="sn-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="sn-h2">{{ section.settings.heading | default: 'A story every Friday.' }}</h2>
+      <p class="sn-lead">{{ section.settings.body | default: "One bookseller-picked story in your inbox each week. No tracking, no quizzes — just the book and the why." }}</p>
+    </div>
+    <div class="sn-news__form sn-reveal">
+      {%- form 'customer', class: 'sn-news__form-el' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="sn-visually-hidden" for="sn-news-email">Email</label>
+        <input
+          id="sn-news-email"
+          class="sn-input sn-news__input"
+          type="email"
+          name="contact[email]"
+          placeholder="{{ 'general.newsletter.placeholder' | t }}"
+          required>
+        <button class="sn-btn sn-btn--ghost sn-news__submit" type="submit">
+          {{ 'general.newsletter.submit' | t }}
+        </button>
+        {%- if form.posted_successfully? -%}
+          <p class="sn-news__msg sn-news__msg--ok">{{ 'general.newsletter.success' | t }}</p>
+        {%- elsif form.errors -%}
+          <p class="sn-news__msg sn-news__msg--err">{{ form.errors.messages.first }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-news__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.sn-news__copy { display: grid; gap: var(--sn-space-3); }
+.sn-news__form-el {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--sn-space-2);
+  background: rgba(255,255,255,0.12);
+  padding: var(--sn-space-3);
+  border-radius: var(--sn-radius-full);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.sn-news__input {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding-inline: var(--sn-space-4);
+}
+.sn-news__input::placeholder { color: rgba(255,255,255,0.65); }
+.sn-news__submit {
+  border-color: rgba(255,255,255,0.55);
+  color: #fff;
+  background: transparent;
+}
+.sn-news__submit:hover { background: #fff; color: var(--sn-accent); border-color: #fff; }
+.sn-news__msg {
+  grid-column: 1 / -1;
+  padding-inline: var(--sn-space-4);
+  font-size: 0.875rem;
+}
+.sn-news__msg--ok { color: var(--sn-highlight); }
+.sn-news__msg--err { color: #ffd5cc; }
+
+@media (max-width: 820px) {
+  .sn-news__grid { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Scheme",
+      "options": [
+        { "value": "accent", "label": "Terracotta" },
+        { "value": "ink", "label": "Ink" },
+        { "value": "secondary", "label": "Forest" }
+      ],
+      "default": "accent"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The reading list"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A story every Friday."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "One bookseller-picked story in your inbox each week. No tracking, no quizzes — just the book and the why."
+    }
+  ],
+  "presets": [
+    { "name": "Newsletter" }
+  ]
+}
+{% endschema %}

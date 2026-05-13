@@ -1,0 +1,36 @@
+{%- comment -%}
+  Storynest product card — used by featured-products and collection grids.
+  Layout: cover image (with optional age tag) + author + title + price.
+  Editorial: ages displayed as a small pill overlay, similar to kith editorial cards.
+
+  Required: product
+  Optional: show_author (default true), aspect ('cover' | 'square')
+{%- endcomment -%}
+{%- assign show_author = show_author | default: true -%}
+{%- assign aspect = aspect | default: 'cover' -%}
+
+<a class="sn-product-card sn-card sn-reveal" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+  <div class="sn-product-card__media sn-product-card__media--{{ aspect }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 600 | image_tag:
+          loading: 'lazy',
+          widths: '300,450,600,900',
+          sizes: '(min-width: 900px) 30vw, 50vw',
+          class: 'sn-product-card__img',
+          alt: product.featured_image.alt | default: product.title }}
+    {%- else -%}
+      <div class="sn-product-card__placeholder" aria-hidden="true">📖</div>
+    {%- endif -%}
+    {%- assign reading_age = product.metafields.book.reading_age -%}
+    {%- if reading_age -%}
+      <span class="sn-tag sn-tag--highlight sn-product-card__age">Ages {{ reading_age }}</span>
+    {%- endif -%}
+  </div>
+  <div class="sn-product-card__body">
+    {%- if show_author and product.vendor != blank -%}
+      <small class="sn-product-card__author">{{ product.vendor }}</small>
+    {%- endif -%}
+    <h3 class="sn-product-card__title">{{ product.title }}</h3>
+    {% render 'price', product: product %}
+  </div>
+</a>

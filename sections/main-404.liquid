@@ -1,0 +1,27 @@
+<section class="sn-404 sn-section--ample" data-section-id="{{ section.id }}">
+  <div class="sn-page sn-page--narrow sn-404__inner">
+    <p class="sn-display sn-404__digits">404</p>
+    <h1 class="sn-h2">{{ 'general.404.title' | t }}</h1>
+    <p class="sn-lead">{{ 'general.404.subtext' | t }}</p>
+    <a class="sn-btn sn-btn--primary" href="{{ routes.root_url }}">{{ 'general.404.link' | t }}</a>
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-404__inner {
+  text-align: center;
+  display: grid;
+  gap: var(--sn-space-4);
+  justify-items: center;
+}
+.sn-404__digits {
+  font-size: clamp(5rem, 14vw, 12rem);
+  line-height: 1;
+  color: var(--sn-accent);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "404", "tag": "section" }
+{% endschema %}

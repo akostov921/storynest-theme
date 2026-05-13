@@ -1,0 +1,36 @@
+<article class="sn-page-cms sn-section" data-section-id="{{ section.id }}">
+  <div class="sn-page sn-page--narrow">
+    <header class="sn-page-cms__head">
+      <span class="sn-eyebrow">Page</span>
+      <h1 class="sn-h1">{{ page.title }}</h1>
+    </header>
+    <div class="sn-page-cms__body">
+      {{ page.content }}
+    </div>
+  </div>
+</article>
+
+{% stylesheet %}
+.sn-page-cms__head {
+  display: grid;
+  gap: var(--sn-space-3);
+  margin-bottom: var(--sn-space-6);
+  padding-bottom: var(--sn-space-5);
+  border-bottom: 1px solid var(--sn-line);
+}
+.sn-page-cms__body {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--sn-ink-soft);
+}
+.sn-page-cms__body h2 { font-family: var(--sn-font-display); font-size: var(--sn-fs-h2); margin-top: var(--sn-space-7); margin-bottom: var(--sn-space-3); color: var(--sn-ink); }
+.sn-page-cms__body h3 { font-family: var(--sn-font-display); font-size: var(--sn-fs-h3); margin-top: var(--sn-space-5); margin-bottom: var(--sn-space-3); color: var(--sn-ink); }
+.sn-page-cms__body p { margin-bottom: var(--sn-space-4); }
+.sn-page-cms__body img { border-radius: var(--sn-radius); margin-block: var(--sn-space-4); }
+.sn-page-cms__body a { color: var(--sn-accent); }
+.sn-page-cms__body ul, .sn-page-cms__body ol { margin-bottom: var(--sn-space-4); }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Page", "tag": "section" }
+{% endschema %}

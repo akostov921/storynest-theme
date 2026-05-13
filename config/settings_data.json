@@ -1,0 +1,12 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_theme": "#faf5eb",
+      "logo_width": 130,
+      "show_cart_count": true,
+      "page_max": 1380,
+      "fonts_skip": false
+    }
+  }
+}

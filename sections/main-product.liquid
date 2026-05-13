@@ -1,0 +1,294 @@
+{%- comment %}
+  Composition: pdp.scroll-tour.image-and-info-alternating
+  Books have interior spreads worth showing. The page becomes a guided tour:
+  cover → about → spread → specs → spread → CTA. Floating add-to-cart so the
+  reading flow doesn't compete with the buy button.
+  Skips: pdp.split.image-left.info-right.sticky (the v1 default trap).
+  Catalogue ref: ~/Desktop/design-library/compositions/pdp/05-scroll-tour.md
+{% endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign reading_age = product.metafields.book.reading_age
+  assign pages = product.metafields.book.page_count
+  assign format = product.metafields.book.format
+-%}
+
+<section class="sn-pdp-tour" data-section-id="{{ section.id }}">
+
+  {%- comment -%} 1. Hero image with title overlay {%- endcomment -%}
+  <header class="sn-pdp-tour__hero">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 2200 | image_tag:
+          class: 'sn-pdp-tour__hero-img',
+          loading: 'eager',
+          widths: '720,1100,1600,2200',
+          sizes: '100vw',
+          alt: product.title | escape }}
+    {%- else -%}
+      <div class="sn-pdp-tour__hero-ph">📖</div>
+    {%- endif -%}
+    <div class="sn-pdp-tour__hero-scrim"></div>
+    <div class="sn-page sn-pdp-tour__hero-text">
+      {%- if product.vendor != blank -%}
+        <small class="sn-pdp-tour__author">by <em>{{ product.vendor }}</em></small>
+      {%- endif -%}
+      <h1 class="sn-display sn-pdp-tour__title">{{ product.title }}</h1>
+      {%- if reading_age -%}
+        <p class="sn-pdp-tour__age">Ages {{ reading_age }}</p>
+      {%- endif -%}
+    </div>
+  </header>
+
+  {%- comment -%} 2. About chunk (narrow, breathing) {%- endcomment -%}
+  <div class="sn-page sn-page--narrow sn-pdp-tour__chunk sn-reveal">
+    <span class="sn-eyebrow">About this book</span>
+    {%- if product.description != blank -%}
+      <div class="sn-pdp-tour__body">{{ product.description }}</div>
+    {%- else -%}
+      <p class="sn-pdp-tour__body">{{ product.title }} is a hand-picked addition to the Storynest shelf. We chose it for its rhythm, its illustrations, and the way it rewards re-reading.</p>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} 3. Spreads — first interior image (or featured if only one) {%- endcomment -%}
+  {%- assign extra_media = product.media | slice: 1, 5 -%}
+  {%- if extra_media.size > 0 -%}
+    {%- for media in extra_media limit: 2 -%}
+      <figure class="sn-pdp-tour__spread sn-reveal">
+        {%- if media.media_type == 'image' -%}
+          {{ media | image_url: width: 1800 | image_tag:
+              loading: 'lazy', widths: '900,1400,1800', sizes: '100vw',
+              alt: 'Interior spread' }}
+        {%- elsif media.media_type == 'video' -%}
+          {{ media | video_tag: image_size: '1800x', controls: true, loop: true, muted: true, autoplay: false }}
+        {%- endif -%}
+      </figure>
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- comment -%} 4. Specs strip {%- endcomment -%}
+  <div class="sn-pdp-tour__specs-band sn-reveal">
+    <div class="sn-page sn-pdp-tour__specs">
+      {%- if reading_age -%}
+        <div><span class="sn-eyebrow">Reading age</span><strong>{{ reading_age }}</strong></div>
+      {%- endif -%}
+      {%- if pages -%}
+        <div><span class="sn-eyebrow">Pages</span><strong>{{ pages }}</strong></div>
+      {%- endif -%}
+      {%- if format -%}
+        <div><span class="sn-eyebrow">Format</span><strong>{{ format }}</strong></div>
+      {%- else -%}
+        <div><span class="sn-eyebrow">Format</span><strong>Hardcover</strong></div>
+      {%- endif -%}
+      <div><span class="sn-eyebrow">Picked by</span><strong>The Curator</strong></div>
+    </div>
+  </div>
+
+  {%- comment -%} 5. Remaining spreads {%- endcomment -%}
+  {%- if extra_media.size > 2 -%}
+    {%- for media in extra_media offset: 2 -%}
+      <figure class="sn-pdp-tour__spread sn-reveal">
+        {%- if media.media_type == 'image' -%}
+          {{ media | image_url: width: 1800 | image_tag:
+              loading: 'lazy', widths: '900,1400,1800', sizes: '100vw',
+              alt: 'Interior spread' }}
+        {%- endif -%}
+      </figure>
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- comment -%} 6. Closing copy + variant picker if any {%- endcomment -%}
+  <div class="sn-page sn-page--narrow sn-pdp-tour__close sn-reveal">
+    {%- if product.has_only_default_variant == false -%}
+      <sn-variant-picker class="sn-pdp-tour__picker">
+        <script type="application/json" data-product-json>{{ product | json }}</script>
+        {%- for option in product.options_with_values -%}
+          <fieldset class="sn-pdp-tour__option">
+            <legend class="sn-eyebrow">{{ option.name }}</legend>
+            <div class="sn-pdp-tour__option-list">
+              {%- for value in option.values -%}
+                <label class="sn-pdp-tour__chip">
+                  <input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"
+                         {% if option.selected_value == value %}checked{% endif %}>
+                  <span>{{ value }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      </sn-variant-picker>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} 7. Floating add-to-cart at the bottom of the viewport {%- endcomment -%}
+  <div class="sn-pdp-tour__floating">
+    <sn-product-form>
+      {%- form 'product', product, class: 'sn-pdp-tour__form' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="sn-btn sn-btn--primary sn-pdp-tour__buy"
+                {% unless current_variant.available %}disabled{% endunless %}>
+          <span>{%- if current_variant.available -%}Add to nest{%- else -%}Sold out{%- endif -%}</span>
+          <em class="sn-pdp-tour__buy-price">·  {{ current_variant.price | money }}</em>
+        </button>
+      {%- endform -%}
+    </sn-product-form>
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-pdp-tour { padding: 0; }
+
+/* 1. Hero */
+.sn-pdp-tour__hero {
+  position: relative;
+  min-height: 78vh;
+  max-height: 920px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.sn-pdp-tour__hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+}
+.sn-pdp-tour__hero-ph {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: 12rem; background: var(--sn-surface);
+}
+.sn-pdp-tour__hero-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,20,16,0.62), transparent 60%);
+}
+.sn-pdp-tour__hero-text {
+  position: relative;
+  color: #fff;
+  padding-block: clamp(3rem, 7vw, 5rem);
+  display: grid;
+  gap: var(--sn-space-3);
+}
+.sn-pdp-tour__author {
+  font-family: var(--sn-font-hand);
+  color: var(--sn-highlight);
+  font-size: 1.75rem;
+}
+.sn-pdp-tour__title {
+  font-size: clamp(2.5rem, 6vw + 0.5rem, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+}
+.sn-pdp-tour__age {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(6px);
+  border-radius: var(--sn-radius-full);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  justify-self: start;
+}
+
+/* 2. About chunk */
+.sn-pdp-tour__chunk {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  display: grid;
+  gap: var(--sn-space-3);
+}
+.sn-pdp-tour__body {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--sn-ink-soft);
+}
+.sn-pdp-tour__body p { margin-block-end: var(--sn-space-4); }
+.sn-pdp-tour__body p:last-child { margin-block-end: 0; }
+
+/* 3 + 5. Spreads */
+.sn-pdp-tour__spread {
+  margin: 0;
+  padding-block: clamp(1rem, 2vw, 2rem);
+}
+.sn-pdp-tour__spread img,
+.sn-pdp-tour__spread video {
+  width: 100%; height: auto;
+  display: block;
+  max-height: 92vh;
+  object-fit: cover;
+}
+
+/* 4. Specs band */
+.sn-pdp-tour__specs-band {
+  background: var(--sn-ink);
+  color: var(--sn-bg);
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+.sn-pdp-tour__specs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.sn-pdp-tour__specs > div {
+  display: grid;
+  gap: var(--sn-space-2);
+}
+.sn-pdp-tour__specs .sn-eyebrow { color: var(--sn-highlight); }
+.sn-pdp-tour__specs strong {
+  font-family: var(--sn-font-display);
+  font-size: clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);
+  font-weight: 500;
+}
+
+/* 6. Close */
+.sn-pdp-tour__close { padding-block: clamp(2rem, 5vw, 4rem) clamp(6rem, 12vw, 8rem); }
+.sn-pdp-tour__option { border: 0; padding: 0; margin: 0; display: grid; gap: var(--sn-space-2); margin-block-end: var(--sn-space-3); }
+.sn-pdp-tour__option-list { display: flex; gap: var(--sn-space-2); flex-wrap: wrap; }
+.sn-pdp-tour__chip { position: relative; cursor: pointer; }
+.sn-pdp-tour__chip input { position: absolute; opacity: 0; pointer-events: none; }
+.sn-pdp-tour__chip span {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  border-radius: var(--sn-radius-full);
+  border: 1px solid var(--sn-line);
+  font-size: 0.875rem;
+  transition: all var(--sn-dur-fast) var(--sn-ease);
+}
+.sn-pdp-tour__chip input:checked + span {
+  background: var(--sn-ink); color: var(--sn-bg); border-color: var(--sn-ink);
+}
+
+/* 7. Floating CTA */
+.sn-pdp-tour__floating {
+  position: fixed;
+  bottom: clamp(1rem, 3vw, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--sn-z-sticky);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+}
+.sn-pdp-tour__buy {
+  padding: 1.1rem 1.75rem;
+  font-size: 1rem;
+  box-shadow: 0 10px 30px rgba(196, 74, 36, 0.32),
+              0 4px 12px rgba(26, 20, 16, 0.12);
+}
+.sn-pdp-tour__buy-price {
+  font-style: normal;
+  opacity: 0.85;
+  font-weight: 500;
+}
+.sn-pdp-tour__buy[disabled] { opacity: 0.6; box-shadow: none; cursor: not-allowed; }
+
+@media (max-width: 700px) {
+  .sn-pdp-tour__specs { grid-template-columns: repeat(2, 1fr); }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

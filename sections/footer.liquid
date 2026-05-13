@@ -1,0 +1,166 @@
+{%- liquid
+  assign tagline = section.settings.tagline
+-%}
+<footer class="sn-footer" data-section-id="{{ section.id }}">
+  <div class="sn-page sn-footer__inner">
+    <div class="sn-footer__brand">
+      <p class="sn-display sn-footer__display">{{ shop.name }}</p>
+      {%- if tagline != blank -%}
+        <p class="sn-footer__tagline">{{ tagline }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="sn-footer__cols">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'menu' -%}
+          <div class="sn-footer__col" {{ block.shopify_attributes }}>
+            <h4 class="sn-eyebrow">{{ block.settings.heading }}</h4>
+            <ul class="sn-footer__list">
+              {%- for link in linklists[block.settings.menu].links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- elsif block.type == 'text' -%}
+          <div class="sn-footer__col" {{ block.shopify_attributes }}>
+            <h4 class="sn-eyebrow">{{ block.settings.heading }}</h4>
+            <div class="sn-footer__text">{{ block.settings.text }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="sn-footer__bottom">
+      <small>© {{ 'now' | date: '%Y' }} {{ shop.name }}. All stories reserved.</small>
+      <div class="sn-footer__social">
+        {%- if settings.social_instagram != blank -%}
+          <a href="{{ settings.social_instagram }}" rel="noopener" target="_blank">Instagram</a>
+        {%- endif -%}
+        {%- if settings.social_twitter != blank -%}
+          <a href="{{ settings.social_twitter }}" rel="noopener" target="_blank">X</a>
+        {%- endif -%}
+        {%- if settings.social_youtube != blank -%}
+          <a href="{{ settings.social_youtube }}" rel="noopener" target="_blank">YouTube</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+.sn-footer {
+  background: var(--sn-ink);
+  color: var(--sn-bg);
+  padding-block: var(--sn-space-9) var(--sn-space-5);
+  margin-top: var(--sn-space-9);
+}
+.sn-footer__inner {
+  display: grid;
+  gap: var(--sn-space-8);
+}
+.sn-footer__brand {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: var(--sn-space-6);
+}
+.sn-footer__display {
+  color: var(--sn-bg);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+.sn-footer__tagline {
+  color: var(--sn-highlight);
+  font-family: var(--sn-font-hand);
+  font-size: 1.5rem;
+  margin-top: var(--sn-space-2);
+}
+.sn-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--sn-space-6);
+}
+.sn-footer__col .sn-eyebrow { color: var(--sn-highlight); }
+.sn-footer__list {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--sn-space-3);
+  display: grid;
+  gap: var(--sn-space-2);
+}
+.sn-footer__list a {
+  color: rgba(250,245,235,0.78);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+.sn-footer__list a:hover { color: var(--sn-bg); text-decoration: underline; }
+.sn-footer__text {
+  margin-top: var(--sn-space-3);
+  color: rgba(250,245,235,0.78);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.sn-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sn-space-3);
+  padding-top: var(--sn-space-6);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: rgba(250,245,235,0.6);
+}
+.sn-footer__social { display: flex; gap: var(--sn-space-4); }
+.sn-footer__social a { color: rgba(250,245,235,0.78); text-decoration: none; }
+.sn-footer__social a:hover { color: var(--sn-highlight); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline (small line under brand)",
+      "default": "Picture books that earn their place on the shelf."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "About"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>A small bookshop with strong opinions about what kids should grow up reading.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

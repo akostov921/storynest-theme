@@ -1,0 +1,257 @@
+{%- comment %}
+  Composition: hero.mosaic.grid-3x2.text-in-tile-2
+  Chosen because Storynest is a CURATED COLLECTION brand — the mosaic
+  intrinsically says "many things, hand-picked". Replaces the split-50-50
+  default that shipped in v1 (which matched puffypaw too closely).
+  Catalogue reference: ~/Desktop/design-library/compositions/hero/05-mosaic-grid.md
+{% endcomment -%}
+{%- liquid
+  assign eyebrow = section.settings.eyebrow
+  assign heading = section.settings.heading
+  assign lead = section.settings.lead
+  assign cta_text = section.settings.cta_text
+  assign cta_link = section.settings.cta_link
+  assign scheme = section.settings.scheme | default: 'cream'
+-%}
+<section class="sn-hero-mosaic sn-section sn-scheme--{{ scheme }}" data-section-id="{{ section.id }}">
+  <div class="sn-page">
+    <div class="sn-mosaic">
+      {%- assign tiles = section.blocks | where: 'type', 'image' -%}
+
+      {%- if tiles[0] != blank -%}
+        <a class="sn-mosaic__tile sn-mosaic__tile--a sn-reveal" href="{{ tiles[0].settings.link | default: '#' }}">
+          {%- if tiles[0].settings.image != blank -%}
+            {{ tiles[0].settings.image | image_url: width: 600 | image_tag:
+                loading: 'eager', widths: '300,450,600,900',
+                alt: tiles[0].settings.caption | default: 'Featured book' }}
+          {%- else -%}<span class="sn-mosaic__ph">📕</span>{%- endif -%}
+          {%- if tiles[0].settings.caption != blank -%}
+            <span class="sn-mosaic__cap">{{ tiles[0].settings.caption }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+
+      {%- if tiles[1] != blank -%}
+        <a class="sn-mosaic__tile sn-mosaic__tile--b sn-reveal" href="{{ tiles[1].settings.link | default: '#' }}">
+          {%- if tiles[1].settings.image != blank -%}
+            {{ tiles[1].settings.image | image_url: width: 700 | image_tag:
+                loading: 'eager', alt: tiles[1].settings.caption | default: 'Featured book' }}
+          {%- else -%}<span class="sn-mosaic__ph">📗</span>{%- endif -%}
+          {%- if tiles[1].settings.caption != blank -%}
+            <span class="sn-mosaic__cap">{{ tiles[1].settings.caption }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+
+      <div class="sn-mosaic__tile sn-mosaic__tile--text sn-reveal">
+        {%- if eyebrow != blank -%}
+          <span class="sn-eyebrow">{{ eyebrow }}</span>
+        {%- endif -%}
+        <h1 class="sn-h1 sn-mosaic__heading">
+          {{ heading }}
+          {%- if section.settings.scribble != blank -%}
+            <span class="sn-mosaic__scribble">{{ section.settings.scribble }}</span>
+          {%- endif -%}
+        </h1>
+        {%- if lead != blank -%}
+          <p class="sn-mosaic__lead">{{ lead }}</p>
+        {%- endif -%}
+        {%- if cta_text != blank -%}
+          <a class="sn-btn sn-btn--primary sn-mosaic__cta" href="{{ cta_link }}">{{ cta_text }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if tiles[2] != blank -%}
+        <a class="sn-mosaic__tile sn-mosaic__tile--c sn-reveal" href="{{ tiles[2].settings.link | default: '#' }}">
+          {%- if tiles[2].settings.image != blank -%}
+            {{ tiles[2].settings.image | image_url: width: 600 | image_tag:
+                loading: 'lazy', alt: tiles[2].settings.caption | default: 'Featured book' }}
+          {%- else -%}<span class="sn-mosaic__ph">📘</span>{%- endif -%}
+          {%- if tiles[2].settings.caption != blank -%}
+            <span class="sn-mosaic__cap">{{ tiles[2].settings.caption }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+
+      {%- if tiles[3] != blank -%}
+        <a class="sn-mosaic__tile sn-mosaic__tile--d sn-reveal" href="{{ tiles[3].settings.link | default: '#' }}">
+          {%- if tiles[3].settings.image != blank -%}
+            {{ tiles[3].settings.image | image_url: width: 600 | image_tag:
+                loading: 'lazy', alt: tiles[3].settings.caption | default: 'Featured book' }}
+          {%- else -%}<span class="sn-mosaic__ph">📙</span>{%- endif -%}
+          {%- if tiles[3].settings.caption != blank -%}
+            <span class="sn-mosaic__cap">{{ tiles[3].settings.caption }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-hero-mosaic {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.sn-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr 1fr;
+  grid-template-rows: minmax(200px, 38vh) minmax(200px, 32vh);
+  gap: clamp(0.5rem, 1vw, 1rem);
+  min-height: 70vh;
+}
+.sn-mosaic__tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--sn-radius);
+  display: block;
+  background: var(--sn-surface);
+  text-decoration: none;
+  color: inherit;
+}
+.sn-mosaic__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--sn-dur-slow) var(--sn-ease-out);
+}
+.sn-mosaic__tile:hover img { transform: scale(1.03); }
+.sn-mosaic__ph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 4rem;
+  background: linear-gradient(135deg, var(--sn-surface), var(--sn-surface-2));
+  color: var(--sn-accent);
+}
+.sn-mosaic__cap {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  background: rgba(250, 245, 235, 0.94);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--sn-radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--sn-ink);
+  backdrop-filter: blur(8px);
+}
+
+/* Tile placements — asymmetric on purpose */
+.sn-mosaic__tile--a { grid-column: 1; grid-row: 1; aspect-ratio: auto; }
+.sn-mosaic__tile--b { grid-column: 1; grid-row: 2; aspect-ratio: auto; }
+.sn-mosaic__tile--text {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  background: var(--sn-bg);
+  padding: clamp(1.5rem, 3vw, 3rem);
+  display: grid;
+  gap: var(--sn-space-4);
+  align-content: center;
+  border-radius: var(--sn-radius-lg);
+}
+.sn-mosaic__tile--c { grid-column: 3; grid-row: 1; aspect-ratio: auto; }
+.sn-mosaic__tile--d { grid-column: 3; grid-row: 2; aspect-ratio: auto; }
+
+.sn-mosaic__heading {
+  font-family: var(--sn-font-display);
+  font-size: clamp(2rem, 3vw + 0.5rem, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  font-variation-settings: "SOFT" 90, "WONK" 1;
+}
+.sn-mosaic__scribble {
+  display: inline-block;
+  font-family: var(--sn-font-hand);
+  color: var(--sn-accent);
+  font-size: 0.55em;
+  transform: rotate(-3deg);
+  margin-left: 0.4em;
+}
+.sn-mosaic__lead {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--sn-ink-soft);
+  max-width: 32ch;
+}
+.sn-mosaic__cta { justify-self: start; }
+
+/* Scheme variants for text tile */
+.sn-scheme--ink .sn-mosaic__tile--text {
+  background: var(--sn-ink); color: var(--sn-bg);
+}
+.sn-scheme--ink .sn-mosaic__lead { color: rgba(250,245,235,0.78); }
+.sn-scheme--ink .sn-mosaic__scribble { color: var(--sn-highlight); }
+.sn-scheme--surface .sn-mosaic__tile--text { background: var(--sn-surface-2); }
+
+@media (max-width: 900px) {
+  .sn-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(160px, 28vh);
+  }
+  .sn-mosaic__tile--a { grid-column: 1; grid-row: 1; }
+  .sn-mosaic__tile--c { grid-column: 2; grid-row: 1; }
+  .sn-mosaic__tile--text {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding-block: clamp(2rem, 6vw, 3rem);
+  }
+  .sn-mosaic__tile--b { grid-column: 1; grid-row: auto; }
+  .sn-mosaic__tile--d { grid-column: 2; grid-row: auto; }
+}
+@media (max-width: 520px) {
+  .sn-mosaic { grid-template-columns: 1fr 1fr; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero (mosaic)",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Text tile scheme",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "surface", "label": "Peach" },
+        { "value": "ink", "label": "Ink" }
+      ],
+      "default": "cream"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Hand-picked picture books" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Stories worth growing up with." },
+    { "type": "text", "id": "scribble", "label": "Handwritten accent", "default": "& re-reading" },
+    { "type": "textarea", "id": "lead", "label": "Lead", "default": "Four picks this week. Different ages, different worlds — all read aloud beautifully." },
+    { "type": "text", "id": "cta_text", "label": "CTA text", "default": "See the shelf" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Tile image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "caption", "label": "Caption pill (small)" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Hero (mosaic)",
+      "blocks": [
+        { "type": "image", "settings": { "caption": "Ages 0–2" } },
+        { "type": "image", "settings": { "caption": "Bedtime" } },
+        { "type": "image", "settings": { "caption": "Ages 6–8" } },
+        { "type": "image", "settings": { "caption": "New" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+{%- liquid
+  if product
+    assign target = product.selected_or_first_available_variant
+    assign compare = target.compare_at_price
+    assign price = target.price
+  elsif variant
+    assign compare = variant.compare_at_price
+    assign price = variant.price
+  endif
+-%}
+<span class="sn-price{% if compare > price %} sn-price--on-sale{% endif %}">
+  {%- if compare > price -%}
+    <span class="sn-price__compare">{{ compare | money }}</span>
+  {%- endif -%}
+  <span class="sn-price__current" data-price>{{ price | money }}</span>
+</span>

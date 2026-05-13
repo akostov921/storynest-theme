@@ -1,0 +1,37 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        },
+        "about": {
+          "type": "text",
+          "settings": {
+            "heading": "About",
+            "text": "<p>A small bookshop with strong opinions about what kids should grow up reading.</p>"
+          }
+        }
+      },
+      "block_order": ["shop", "help", "about"],
+      "settings": {
+        "tagline": "Picture books that earn their place on the shelf."
+      }
+    }
+  },
+  "order": ["footer"]
+}

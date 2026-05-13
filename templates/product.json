@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": { "type": "main-product", "settings": { "show_share": true } },
+    "faq": {
+      "type": "faq-accordion",
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "question": "What's the format?", "answer": "<p>Hardcover, library-quality binding. Some titles also come in board-book or paperback — see the variant picker.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "Shipping & returns", "answer": "<p>2–4 day shipping in the US, 30-day returns, no questions.</p>" } }
+      },
+      "block_order": ["q1", "q2"],
+      "settings": { "scheme": "surface", "eyebrow": "Good to know", "heading": "Before you click 'add'." }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": { "scheme": "accent", "heading": "A story every Friday." }
+    }
+  },
+  "order": ["main", "faq", "newsletter"]
+}

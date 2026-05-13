@@ -1,0 +1,187 @@
+{%- liquid
+  assign logo = section.settings.logo
+  assign menu = section.settings.menu
+-%}
+<header class="sn-header" data-section-id="{{ section.id }}">
+  <div class="sn-page sn-header__inner">
+    <button class="sn-header__menu-btn" data-menu-toggle aria-label="Open menu">
+      {% render 'icon-menu' %}
+    </button>
+
+    <a class="sn-header__logo" href="{{ routes.root_url }}">
+      {%- if logo != blank -%}
+        {{ logo | image_url: width: 400 | image_tag:
+            class: 'sn-header__logo-img',
+            loading: 'eager',
+            width: section.settings.logo_width | default: 130,
+            alt: shop.name }}
+      {%- else -%}
+        <span class="sn-header__logo-text">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="sn-header__nav" aria-label="Main">
+      {%- for link in linklists[menu].links -%}
+        <a href="{{ link.url }}" class="sn-header__link{% if link.active %} is-active{% endif %}">
+          {{ link.title }}
+        </a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="sn-header__actions">
+      <a href="{{ routes.search_url }}" class="sn-header__icon-btn" aria-label="Search">
+        {% render 'icon-search' %}
+      </a>
+      {%- if customer -%}
+        <a href="{{ routes.account_url }}" class="sn-header__icon-btn" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="7" r="3.2" stroke="currentColor" stroke-width="1.4" fill="none"/>
+            <path d="M3 17c1.4-3.6 4-5 7-5s5.6 1.4 7 5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+          </svg>
+        </a>
+      {%- else -%}
+        <a href="{{ routes.account_login_url }}" class="sn-header__icon-btn" aria-label="Sign in">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="7" r="3.2" stroke="currentColor" stroke-width="1.4" fill="none"/>
+            <path d="M3 17c1.4-3.6 4-5 7-5s5.6 1.4 7 5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+          </svg>
+        </a>
+      {%- endif -%}
+      <button class="sn-header__icon-btn sn-header__cart-btn" data-cart-toggle aria-label="Cart">
+        {% render 'icon-cart' %}
+        {% if settings.show_cart_count %}
+          <span class="sn-header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+        {% endif %}
+      </button>
+    </div>
+  </div>
+</header>
+
+{% stylesheet %}
+.sn-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--sn-z-header);
+  background: var(--sn-bg);
+  border-bottom: 1px solid transparent;
+  transition: background var(--sn-dur) var(--sn-ease),
+              border-color var(--sn-dur) var(--sn-ease);
+}
+.sn-header.is-scrolled {
+  background: rgba(250, 245, 235, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--sn-line);
+}
+.sn-header__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--sn-space-5);
+  padding-block: var(--sn-space-4);
+}
+.sn-header__menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  padding: var(--sn-space-2);
+  color: var(--sn-ink);
+}
+.sn-header__logo {
+  text-decoration: none;
+  color: var(--sn-ink);
+  justify-self: start;
+}
+.sn-header__logo-img {
+  height: auto;
+  display: block;
+}
+.sn-header__logo-text {
+  font-family: var(--sn-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.sn-header__nav {
+  display: flex;
+  gap: var(--sn-space-6);
+  justify-self: center;
+}
+.sn-header__link {
+  text-decoration: none;
+  color: var(--sn-ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color var(--sn-dur-fast) var(--sn-ease);
+}
+.sn-header__link:hover, .sn-header__link.is-active {
+  color: var(--sn-ink);
+}
+.sn-header__actions {
+  display: flex;
+  gap: var(--sn-space-1);
+  align-items: center;
+}
+.sn-header__icon-btn {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: var(--sn-space-3);
+  color: var(--sn-ink);
+  text-decoration: none;
+  display: inline-flex;
+  border-radius: var(--sn-radius-full);
+  transition: background var(--sn-dur-fast) var(--sn-ease);
+}
+.sn-header__icon-btn:hover {
+  background: var(--sn-surface);
+}
+.sn-header__cart-count {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--sn-radius-full);
+  background: var(--sn-accent);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+@media (max-width: 768px) {
+  .sn-header__menu-btn { display: inline-flex; }
+  .sn-header__nav { display: none; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width (px)",
+      "min": 60, "max": 240, "step": 5,
+      "default": 130
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

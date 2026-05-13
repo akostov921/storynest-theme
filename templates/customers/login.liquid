@@ -1,0 +1,28 @@
+<section class="sn-auth sn-section">
+  <div class="sn-page sn-page--narrow sn-auth__inner">
+    <header class="sn-auth__head">
+      <span class="sn-eyebrow">Account</span>
+      <h1 class="sn-h1">{{ 'customer.login.title' | t }}</h1>
+    </header>
+    {%- form 'customer_login', class: 'sn-auth__form' -%}
+      {{ form.errors | default_errors }}
+      <label for="email">{{ 'customer.login.email' | t }}</label>
+      <input id="email" name="customer[email]" type="email" class="sn-input" required>
+      <label for="password">{{ 'customer.login.password' | t }}</label>
+      <input id="password" name="customer[password]" type="password" class="sn-input" required>
+      <button type="submit" class="sn-btn sn-btn--primary">{{ 'customer.login.sign_in' | t }}</button>
+      <p class="sn-auth__alt">
+        <a href="{{ routes.account_recover_url }}">{{ 'customer.login.forgot' | t }}</a>
+        &middot;
+        <a href="{{ routes.account_register_url }}">Create account</a>
+      </p>
+    {%- endform -%}
+  </div>
+</section>
+<style>
+  .sn-auth__head { margin-bottom: var(--sn-space-5); display: grid; gap: var(--sn-space-2); }
+  .sn-auth__form { display: grid; gap: var(--sn-space-3); }
+  .sn-auth__form label { font-size: var(--sn-fs-sm); color: var(--sn-ink-soft); }
+  .sn-auth__alt { font-size: var(--sn-fs-sm); color: var(--sn-ink-muted); display: flex; gap: var(--sn-space-2); }
+  .sn-auth__alt a { color: var(--sn-ink); }
+</style>

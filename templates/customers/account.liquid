@@ -1,0 +1,46 @@
+<section class="sn-account sn-section">
+  <div class="sn-page sn-page--narrow">
+    <header class="sn-account__head">
+      <span class="sn-eyebrow">Account</span>
+      <h1 class="sn-h1">Welcome back, {{ customer.first_name | default: 'reader' }}.</h1>
+      <a href="{{ routes.account_logout_url }}" class="sn-btn sn-btn--quiet">{{ 'customer.account.logout' | t }}</a>
+    </header>
+    <section class="sn-account__orders">
+      <h2 class="sn-h3">Your orders</h2>
+      {%- if customer.orders.size > 0 -%}
+        <table class="sn-account__table">
+          <thead>
+            <tr><th>Order</th><th>Date</th><th>Total</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {%- for order in customer.orders -%}
+              <tr>
+                <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                <td>{{ order.created_at | date: '%B %-d, %Y' }}</td>
+                <td>{{ order.total_price | money }}</td>
+                <td>{{ order.financial_status_label }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      {%- else -%}
+        <p>No orders yet. <a href="{{ routes.all_products_collection_url }}">Find your first read →</a></p>
+      {%- endif -%}
+    </section>
+    <section class="sn-account__addresses">
+      <h2 class="sn-h3">Addresses</h2>
+      <a href="{{ routes.account_addresses_url }}" class="sn-btn sn-btn--ghost">Manage addresses</a>
+    </section>
+  </div>
+</section>
+<style>
+  .sn-account__head { display: grid; gap: var(--sn-space-3); margin-bottom: var(--sn-space-6); }
+  .sn-account__orders, .sn-account__addresses { margin-block: var(--sn-space-6); }
+  .sn-account__table { width: 100%; border-collapse: collapse; font-size: var(--sn-fs-sm); }
+  .sn-account__table th, .sn-account__table td {
+    padding: var(--sn-space-3) var(--sn-space-2);
+    text-align: left;
+    border-bottom: 1px solid var(--sn-line);
+  }
+  .sn-account__table th { color: var(--sn-ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+</style>

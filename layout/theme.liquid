@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="sn-html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="{{ settings.color_theme | default: '#faf5eb' }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}" type="image/png">
+    {%- endif -%}
+
+    {%- unless settings.fonts_skip -%}
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Caveat:wght@400;600&display=swap">
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{%- endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{%- endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{%- endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    {{ content_for_header }}
+
+    <script>
+      // Tiny inline shim — set body class before paint to avoid flash
+      document.documentElement.classList.add('sn-js');
+    </script>
+  </head>
+
+  <body class="sn-body template-{{ template | replace: '.', '-' | handleize }}">
+    <a class="sn-skip-link sn-visually-hidden" href="#sn-main">Skip to content</a>
+
+    {% sections 'header-group' %}
+
+    <main id="sn-main" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {# Custom cart drawer Web Component, present on every page #}
+    <sn-cart-drawer></sn-cart-drawer>
+
+    <script src="{{ 'theme.js' | asset_url }}" type="module" defer></script>
+  </body>
+</html>

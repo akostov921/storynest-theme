@@ -1,0 +1,81 @@
+{
+  "general": {
+    "search": {
+      "title": "Search",
+      "placeholder": "Search picture books, ages, themes…",
+      "submit": "Search",
+      "no_results_html": "We couldn't find anything for \"{{ terms }}\". Try a different word or <a href=\"/collections/all\">browse all books</a>."
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "This page hopped out for a story. Head home and we'll get you back.",
+      "link": "Back to the shelf"
+    },
+    "cart": {
+      "title": "Your nest",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "empty": "No stories yet."
+    },
+    "social": {
+      "share": "Share",
+      "alt_image": "Share image on social"
+    },
+    "newsletter": {
+      "label": "Email",
+      "placeholder": "you@example.com",
+      "submit": "Join the reading list",
+      "success": "Welcome to the nest. We'll send a story every Friday.",
+      "error": "Something went wrong. Try again."
+    }
+  },
+  "products": {
+    "product": {
+      "vendor": "Author",
+      "add_to_cart": "Add to nest",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "details": "Details",
+      "reading_age": "Reading age",
+      "page_count": "Pages",
+      "format": "Format"
+    }
+  },
+  "blogs": {
+    "article": {
+      "by_author": "By {{ author }}",
+      "comments": "{{ count }} comments",
+      "share": "Share"
+    },
+    "comments": {
+      "title": "Comments",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "forgot": "Forgot password?"
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account"
+    },
+    "account": {
+      "title": "Your account",
+      "logout": "Log out",
+      "orders": "Orders"
+    }
+  }
+}

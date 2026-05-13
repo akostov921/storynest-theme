@@ -1,0 +1,19 @@
+<section class="sn-order sn-section">
+  <div class="sn-page sn-page--narrow">
+    <header><span class="sn-eyebrow">Order</span><h1 class="sn-h1">{{ order.name }}</h1></header>
+    <p>Placed {{ order.created_at | date: '%B %-d, %Y' }}. Total: <strong>{{ order.total_price | money }}</strong>.</p>
+    <table class="sn-account__table" style="margin-top:1.5rem;">
+      <thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+      <tbody>
+        {%- for li in order.line_items -%}
+          <tr>
+            <td>{{ li.title }}</td>
+            <td>{{ li.quantity }}</td>
+            <td>{{ li.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    <p style="margin-top: 1.5rem;"><a href="{{ routes.account_url }}" class="sn-btn sn-btn--quiet">Back to account</a></p>
+  </div>
+</section>

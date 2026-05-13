@@ -1,0 +1,228 @@
+{%- comment %}
+  Composition: collection.editorial-mixed.feature-2-then-grid
+  First 2 products are FEATURED (2-col layout, larger), rest become a uniform
+  3-col grid (NOT 4 — fewer columns + larger cards reads as curation).
+  Skips the uniform 4-col trap from v1.
+  Catalogue ref: ~/Desktop/design-library/compositions/product-grid/02-editorial-mixed.md
+{% endcomment -%}
+<section class="sn-coll sn-section" data-section-id="{{ section.id }}">
+  <div class="sn-page">
+    <header class="sn-coll__head">
+      <div class="sn-coll__head-top">
+        <span class="sn-eyebrow">Collection</span>
+        <small class="sn-coll__count">{{ collection.products_count }} {{ collection.products_count | pluralize: 'book', 'books' }}</small>
+      </div>
+      <h1 class="sn-display sn-coll__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <p class="sn-lead sn-coll__desc">{{ collection.description }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if collection.products.size > 0 -%}
+      {%- paginate collection.products by 30 -%}
+
+        {%- comment -%} Featured first 2 {%- endcomment -%}
+        <div class="sn-coll__featured">
+          {%- for product in collection.products limit: 2 -%}
+            <a class="sn-coll__feat-card sn-reveal" href="{{ product.url }}">
+              <div class="sn-coll__feat-media">
+                {%- if product.featured_image -%}
+                  {{ product.featured_image | image_url: width: 1000 | image_tag:
+                      loading: 'eager',
+                      widths: '500,750,1000',
+                      sizes: '(min-width: 880px) 45vw, 100vw',
+                      alt: product.title | escape }}
+                {%- else -%}
+                  <span class="sn-coll__ph">📖</span>
+                {%- endif -%}
+                {%- assign age = product.metafields.book.reading_age -%}
+                {%- if age -%}
+                  <span class="sn-tag sn-tag--highlight sn-coll__feat-age">Ages {{ age }}</span>
+                {%- endif -%}
+              </div>
+              <div class="sn-coll__feat-body">
+                <span class="sn-eyebrow sn-coll__feat-eyebrow">Curator's pick</span>
+                <h2 class="sn-h2 sn-coll__feat-title">{{ product.title }}</h2>
+                {%- if product.vendor != blank -%}
+                  <small class="sn-coll__feat-author">by <em>{{ product.vendor }}</em></small>
+                {%- endif -%}
+                {%- if product.description != blank -%}
+                  <p class="sn-coll__feat-excerpt">{{ product.description | strip_html | truncatewords: 24 }}</p>
+                {%- endif -%}
+                <span class="sn-coll__feat-price">{% render 'price', product: product %}</span>
+              </div>
+            </a>
+          {%- endfor -%}
+        </div>
+
+        {%- comment -%} Rest as a 3-col grid {%- endcomment -%}
+        <div class="sn-coll__grid">
+          {%- for product in collection.products offset: 2 -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="sn-coll__pager" role="navigation" aria-label="Pagination">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}">← Previous</a>
+            {%- endif -%}
+            <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}">Next →</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      <p class="sn-coll__empty">This shelf is empty for now. <a href="{{ routes.all_products_collection_url }}">Browse all books →</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-coll__head {
+  display: grid;
+  gap: var(--sn-space-3);
+  margin-bottom: var(--sn-space-8);
+  padding-bottom: var(--sn-space-5);
+  border-bottom: 1px solid var(--sn-line);
+}
+.sn-coll__head-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sn-coll__count {
+  color: var(--sn-ink-muted);
+  font-size: var(--sn-fs-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sn-coll__title {
+  font-size: clamp(2.5rem, 5vw + 0.5rem, 4.5rem);
+  letter-spacing: -0.02em;
+  margin-block-start: var(--sn-space-2);
+}
+.sn-coll__desc {
+  max-width: 56ch;
+  color: var(--sn-ink-soft);
+}
+
+/* Featured cards: 2 in a 50/50 grid, large + horizontal-ish */
+.sn-coll__featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: clamp(2rem, 6vw, 4rem);
+}
+.sn-coll__feat-card {
+  display: grid;
+  grid-template-rows: auto auto;
+  text-decoration: none;
+  color: var(--sn-ink);
+  background: var(--sn-card);
+  border-radius: var(--sn-radius-lg);
+  overflow: hidden;
+  transition: transform var(--sn-dur) var(--sn-ease),
+              box-shadow var(--sn-dur) var(--sn-ease);
+}
+.sn-coll__feat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sn-shadow-lift);
+}
+.sn-coll__feat-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--sn-surface);
+  overflow: hidden;
+}
+.sn-coll__feat-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--sn-dur-slow) var(--sn-ease-out);
+}
+.sn-coll__feat-card:hover .sn-coll__feat-media img { transform: scale(1.04); }
+.sn-coll__ph {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: 5rem; color: var(--sn-accent);
+  background: linear-gradient(135deg, var(--sn-surface), var(--sn-surface-2));
+}
+.sn-coll__feat-age {
+  position: absolute;
+  top: var(--sn-space-4);
+  left: var(--sn-space-4);
+}
+.sn-coll__feat-body {
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  display: grid;
+  gap: var(--sn-space-2);
+}
+.sn-coll__feat-eyebrow {
+  color: var(--sn-secondary);
+}
+.sn-coll__feat-title {
+  font-size: clamp(1.5rem, 2vw + 0.25rem, 2.25rem);
+  margin-block-start: var(--sn-space-1);
+}
+.sn-coll__feat-author {
+  font-family: var(--sn-font-hand);
+  color: var(--sn-accent);
+  font-size: 1.25rem;
+}
+.sn-coll__feat-excerpt {
+  color: var(--sn-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  margin-block-start: var(--sn-space-2);
+}
+.sn-coll__feat-price {
+  margin-top: var(--sn-space-3);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Standard grid: 3-col (NOT 4 — curation reads bigger) */
+.sn-coll__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.sn-coll__pager {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--sn-space-7);
+  padding-top: var(--sn-space-5);
+  border-top: 1px solid var(--sn-line);
+  color: var(--sn-ink-soft);
+  font-size: var(--sn-fs-sm);
+}
+.sn-coll__pager a { color: var(--sn-ink); }
+.sn-coll__empty {
+  font-size: 1.125rem;
+  color: var(--sn-ink-soft);
+  text-align: center;
+  padding-block: var(--sn-space-8);
+}
+
+@media (max-width: 1100px) { .sn-coll__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) {
+  .sn-coll__featured { grid-template-columns: 1fr; }
+  .sn-coll__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .sn-coll__grid { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

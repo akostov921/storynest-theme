@@ -1,0 +1,182 @@
+{%- liquid
+  assign product = all_products[section.settings.product]
+  assign scheme = section.settings.scheme | default: 'ink'
+-%}
+<section class="sn-pick sn-section--ample sn-scheme--{{ scheme }}" data-section-id="{{ section.id }}">
+  <div class="sn-page sn-pick__grid">
+    <div class="sn-pick__media sn-reveal">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 900 | image_tag:
+            class: 'sn-pick__img',
+            loading: 'lazy',
+            widths: '480,720,900,1200',
+            sizes: '(min-width: 900px) 45vw, 90vw',
+            alt: product.title | escape }}
+      {%- elsif section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 900 | image_tag:
+            class: 'sn-pick__img',
+            loading: 'lazy',
+            widths: '480,720,900,1200',
+            sizes: '(min-width: 900px) 45vw, 90vw',
+            alt: section.settings.heading | escape }}
+      {%- else -%}
+        <div class="sn-pick__placeholder">📖</div>
+      {%- endif -%}
+    </div>
+
+    <div class="sn-pick__copy sn-reveal">
+      <span class="sn-eyebrow">{{ section.settings.eyebrow | default: "May's pick" }}</span>
+      <h2 class="sn-display sn-pick__heading">
+        {{ section.settings.heading | default: product.title }}
+      </h2>
+      {%- if section.settings.author != blank or product.vendor != blank -%}
+        <p class="sn-pick__author">By <em>{{ section.settings.author | default: product.vendor }}</em></p>
+      {%- endif -%}
+      <div class="sn-pick__copy-body">{{ section.settings.copy }}</div>
+
+      {%- if section.settings.quote != blank -%}
+        <blockquote class="sn-pick__quote">
+          <p>“{{ section.settings.quote }}”</p>
+          {%- if section.settings.quote_attr != blank -%}
+            <cite>— {{ section.settings.quote_attr }}</cite>
+          {%- endif -%}
+        </blockquote>
+      {%- endif -%}
+
+      <div class="sn-pick__actions">
+        {%- if product -%}
+          <a class="sn-btn sn-btn--primary" href="{{ product.url }}">Read more →</a>
+        {%- elsif section.settings.link != blank -%}
+          <a class="sn-btn sn-btn--primary" href="{{ section.settings.link }}">Read more →</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-pick { overflow: hidden; }
+.sn-pick__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+.sn-pick__img, .sn-pick__placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--sn-radius-lg);
+  background: var(--sn-surface);
+}
+.sn-pick__placeholder { display: grid; place-items: center; font-size: 8rem; color: var(--sn-accent); }
+.sn-pick__copy { display: grid; gap: var(--sn-space-4); }
+.sn-pick__heading {
+  font-size: clamp(2.25rem, 4vw + 0.5rem, 4rem);
+  margin-block-start: var(--sn-space-2);
+}
+.sn-pick__author {
+  font-family: var(--sn-font-hand);
+  color: var(--sn-highlight);
+  font-size: 1.5rem;
+}
+.sn-pick__copy-body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  max-width: 56ch;
+  opacity: 0.88;
+}
+.sn-pick__quote {
+  margin: 0;
+  padding: var(--sn-space-5) 0 var(--sn-space-5) var(--sn-space-5);
+  border-left: 3px solid var(--sn-highlight);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--sn-highlight);
+}
+.sn-pick__quote cite {
+  display: block;
+  margin-top: var(--sn-space-2);
+  font-style: normal;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+.sn-pick__actions { margin-top: var(--sn-space-3); }
+@media (max-width: 880px) {
+  .sn-pick__grid { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Monthly pick",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "ink", "label": "Ink" },
+        { "value": "secondary", "label": "Forest" },
+        { "value": "accent", "label": "Terracotta" },
+        { "value": "cream", "label": "Cream" }
+      ],
+      "default": "ink"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "May's pick"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading override (defaults to product title)"
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "Author override (defaults to vendor)"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Fallback image"
+    },
+    {
+      "type": "richtext",
+      "id": "copy",
+      "label": "Copy",
+      "default": "<p>A quiet, observant story about a fox who collects seasons. Beautifully muted illustrations carry the weight; the text only nudges where it needs to. Reads at three minutes; lingers for years.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote",
+      "default": "Books like this make a household decide what kind of household it wants to be."
+    },
+    {
+      "type": "text",
+      "id": "quote_attr",
+      "label": "Quote attribution",
+      "default": "The Curator"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Fallback link if no product"
+    }
+  ],
+  "presets": [
+    { "name": "Monthly pick" }
+  ]
+}
+{% endschema %}

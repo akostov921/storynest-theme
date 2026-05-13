@@ -1,0 +1,117 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "t1": { "type": "image", "settings": { "caption": "Ages 0–2" } },
+        "t2": { "type": "image", "settings": { "caption": "Bedtime" } },
+        "t3": { "type": "image", "settings": { "caption": "Ages 6–8" } },
+        "t4": { "type": "image", "settings": { "caption": "New this week" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Hand-picked picture books",
+        "heading": "Stories worth growing up with.",
+        "scribble": "& re-reading",
+        "lead": "Four picks this week. Different ages, different worlds — all read aloud beautifully.",
+        "cta_text": "See the shelf",
+        "cta_link": "/collections/all"
+      }
+    },
+    "press": {
+      "type": "press-strip",
+      "blocks": {
+        "p1": { "type": "press", "settings": { "title": "The Atlantic" } },
+        "p2": { "type": "press", "settings": { "title": "Kinfolk" } },
+        "p3": { "type": "press", "settings": { "title": "Cup of Jo" } },
+        "p4": { "type": "press", "settings": { "title": "The Guardian" } },
+        "p5": { "type": "press", "settings": { "title": "Mother Mag" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5"],
+      "settings": {
+        "heading": "As read in"
+      }
+    },
+    "featured": {
+      "type": "featured-books",
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "Editor's picks",
+        "heading": "This month's reads",
+        "products_to_show": 8,
+        "per_row": 4,
+        "view_all_text": "See the full shelf →",
+        "view_all_link": "/collections/all"
+      }
+    },
+    "ages": {
+      "type": "reading-ages",
+      "blocks": {
+        "a1": { "type": "age", "settings": { "age_range": "0–2", "title": "First touches", "description": "Board books that survive the tasting and reward the staring." } },
+        "a2": { "type": "age", "settings": { "age_range": "3–5", "title": "Read alouds", "description": "Picture books with rhythm built for bedtime." } },
+        "a3": { "type": "age", "settings": { "age_range": "6–8", "title": "Early readers", "description": "Just enough text to feel like a chapter. Lots of pictures." } },
+        "a4": { "type": "age", "settings": { "age_range": "9–12", "title": "Middle grade", "description": "First novels with characters they'll re-meet at 25." } }
+      },
+      "block_order": ["a1", "a2", "a3", "a4"],
+      "settings": {
+        "scheme": "surface",
+        "eyebrow": "Browse",
+        "heading": "Find a book by age",
+        "lead": "Every age gets the kind of story it needs — from chewable board books to first chapter reads."
+      }
+    },
+    "pick": {
+      "type": "monthly-pick",
+      "settings": {
+        "scheme": "ink",
+        "eyebrow": "May's pick",
+        "heading": "The Fox Who Collected Seasons",
+        "author": "Inés Tellier",
+        "copy": "<p>A quiet, observant story about a fox who collects seasons. Beautifully muted illustrations carry the weight; the text only nudges where it needs to. Reads at three minutes; lingers for years.</p>",
+        "quote": "Books like this make a household decide what kind of household it wants to be.",
+        "quote_attr": "The Curator",
+        "link": "/collections/all"
+      }
+    },
+    "founder": {
+      "type": "founder-story",
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "About",
+        "heading": "Hand-picked by humans, not bestseller lists.",
+        "copy": "<p>I started Storynest after spending five years as a children's librarian and realising the same books kept making children pull a parent's sleeve. None of them were in the algorithm.</p><p>Every book here gets read aloud, twice, before it makes the shelf. Many don't. The ones that do tend to stay.</p>",
+        "sig_name": "Anna Mendez",
+        "sig_role": "Founder & Curator",
+        "cta_text": "How we choose",
+        "cta_link": "/pages/how-we-choose"
+      }
+    },
+    "faq": {
+      "type": "faq-accordion",
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "question": "How do you choose books?", "answer": "<p>Every title gets read aloud, twice, by two different humans. We look for prose that earns its repeats, illustrations that reward staring, and stories that stand up to fifty bedtimes in a row.</p>" } },
+        "q2": { "type": "qa", "settings": { "question": "How long does shipping take?", "answer": "<p>2–4 business days within the US. Recyclable mailers; a hand-written note in every order.</p>" } },
+        "q3": { "type": "qa", "settings": { "question": "Returns?", "answer": "<p>Yes — 30 days, no questions. If a book doesn't land with your kid, we'll find one that will.</p>" } },
+        "q4": { "type": "qa", "settings": { "question": "Gift subscriptions?", "answer": "<p>Pick a duration and an age band; we send the rest, including a printed welcome card.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"],
+      "settings": {
+        "scheme": "cream",
+        "eyebrow": "FAQ",
+        "heading": "Questions parents actually ask.",
+        "support": "Still wondering? Email hello@storynest.example and a human writes back."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "scheme": "accent",
+        "eyebrow": "The reading list",
+        "heading": "A story every Friday.",
+        "body": "One bookseller-picked story in your inbox each week. No tracking, no quizzes — just the book and the why."
+      }
+    }
+  },
+  "order": ["hero", "press", "featured", "ages", "pick", "founder", "faq", "newsletter"]
+}

@@ -1,0 +1,186 @@
+{%- liquid
+  assign collection_target = section.settings.collection
+  assign products_to_show = section.settings.products_to_show | default: 8
+  assign products_per_row = section.settings.per_row | default: 4
+  assign scheme = section.settings.scheme | default: 'cream'
+-%}
+<section class="sn-featured sn-section sn-scheme--{{ scheme }}" data-section-id="{{ section.id }}">
+  <div class="sn-page">
+    <header class="sn-featured__head sn-reveal">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="sn-eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2 class="sn-h2">{{ section.settings.heading | default: "This month's reads" }}</h2>
+      </div>
+      {%- if section.settings.view_all_link != blank -%}
+        <a href="{{ section.settings.view_all_link }}" class="sn-btn sn-btn--quiet">
+          {{ section.settings.view_all_text | default: 'See all' }}
+        </a>
+      {%- endif -%}
+    </header>
+
+    <div class="sn-featured__grid" style="--per-row: {{ products_per_row }};">
+      {%- if collection_target.products.size > 0 -%}
+        {%- for product in collections[collection_target].products limit: products_to_show -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..products_to_show) -%}
+          <div class="sn-product-card sn-card sn-product-card--ph">
+            <div class="sn-product-card__media sn-product-card__media--cover">
+              <div class="sn-product-card__placeholder">📖</div>
+            </div>
+            <div class="sn-product-card__body">
+              <small class="sn-product-card__author">Author Name</small>
+              <h3 class="sn-product-card__title">Sample Picture Book {{ i }}</h3>
+              <span class="sn-price"><span class="sn-price__current">$24.00</span></span>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-featured__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--sn-space-4);
+  margin-bottom: var(--sn-space-6);
+}
+.sn-featured__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--per-row, 4), 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.sn-product-card {
+  display: grid;
+  text-decoration: none;
+  color: var(--sn-ink);
+}
+.sn-product-card__media {
+  position: relative;
+  background: var(--sn-surface);
+  overflow: hidden;
+}
+.sn-product-card__media--cover { aspect-ratio: 3 / 4; }
+.sn-product-card__media--square { aspect-ratio: 1 / 1; }
+.sn-product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--sn-dur-slow) var(--sn-ease-out);
+}
+.sn-product-card:hover .sn-product-card__img { transform: scale(1.03); }
+.sn-product-card__placeholder {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: 4rem; color: var(--sn-accent);
+  background: linear-gradient(135deg, var(--sn-surface), var(--sn-surface-2));
+}
+.sn-product-card__age {
+  position: absolute;
+  top: var(--sn-space-3);
+  left: var(--sn-space-3);
+}
+.sn-product-card__body {
+  padding: var(--sn-space-3) var(--sn-space-4) var(--sn-space-4);
+  display: grid;
+  gap: var(--sn-space-1);
+}
+.sn-product-card__author {
+  color: var(--sn-ink-muted);
+  font-size: var(--sn-fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sn-product-card__title {
+  font-family: var(--sn-font-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.sn-price {
+  font-size: 0.9375rem;
+  color: var(--sn-ink-soft);
+  margin-top: var(--sn-space-1);
+}
+.sn-price__compare {
+  text-decoration: line-through;
+  color: var(--sn-ink-muted);
+  margin-right: 0.4em;
+}
+.sn-price--on-sale .sn-price__current { color: var(--sn-accent); font-weight: 600; }
+
+@media (max-width: 1100px) { .sn-featured__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px)  { .sn-featured__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px)  { .sn-featured__grid { grid-template-columns: 1fr; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Featured books",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "surface", "label": "Peach" },
+        { "value": "ink", "label": "Ink" }
+      ],
+      "default": "cream"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Editor's picks"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "This month's reads"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Books to show",
+      "min": 4, "max": 12, "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "per_row",
+      "label": "Books per row (desktop)",
+      "min": 2, "max": 5, "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "Link text",
+      "default": "See the full shelf"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "Link URL"
+    }
+  ],
+  "presets": [
+    { "name": "Featured books" }
+  ]
+}
+{% endschema %}

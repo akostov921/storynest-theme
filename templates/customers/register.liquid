@@ -1,0 +1,30 @@
+<section class="sn-auth sn-section">
+  <div class="sn-page sn-page--narrow sn-auth__inner">
+    <header class="sn-auth__head">
+      <span class="sn-eyebrow">Account</span>
+      <h1 class="sn-h1">{{ 'customer.register.title' | t }}</h1>
+    </header>
+    {%- form 'create_customer', class: 'sn-auth__form' -%}
+      {{ form.errors | default_errors }}
+      <label for="rfn">{{ 'customer.register.first_name' | t }}</label>
+      <input id="rfn" name="customer[first_name]" type="text" class="sn-input">
+      <label for="rln">{{ 'customer.register.last_name' | t }}</label>
+      <input id="rln" name="customer[last_name]" type="text" class="sn-input">
+      <label for="re">{{ 'customer.register.email' | t }}</label>
+      <input id="re" name="customer[email]" type="email" class="sn-input" required>
+      <label for="rp">{{ 'customer.register.password' | t }}</label>
+      <input id="rp" name="customer[password]" type="password" class="sn-input" required>
+      <button type="submit" class="sn-btn sn-btn--primary">{{ 'customer.register.submit' | t }}</button>
+      <p class="sn-auth__alt">
+        Already have one? <a href="{{ routes.account_login_url }}">Sign in</a>
+      </p>
+    {%- endform -%}
+  </div>
+</section>
+<style>
+  .sn-auth__head { margin-bottom: var(--sn-space-5); display: grid; gap: var(--sn-space-2); }
+  .sn-auth__form { display: grid; gap: var(--sn-space-3); }
+  .sn-auth__form label { font-size: var(--sn-fs-sm); color: var(--sn-ink-soft); }
+  .sn-auth__alt { font-size: var(--sn-fs-sm); color: var(--sn-ink-muted); }
+  .sn-auth__alt a { color: var(--sn-ink); }
+</style>

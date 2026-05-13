@@ -1,0 +1,158 @@
+{%- liquid
+  assign scheme = section.settings.scheme | default: 'surface'
+-%}
+<section class="sn-ages sn-section sn-scheme--{{ scheme }}" data-section-id="{{ section.id }}">
+  <div class="sn-page">
+    <header class="sn-ages__head sn-reveal">
+      <span class="sn-eyebrow">{{ section.settings.eyebrow | default: 'Browse' }}</span>
+      <h2 class="sn-h2">{{ section.settings.heading | default: 'Find a book by age' }}</h2>
+      {%- if section.settings.lead != blank -%}
+        <p class="sn-lead sn-ages__lead">{{ section.settings.lead }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="sn-ages__grid">
+      {%- for block in section.blocks -%}
+        <a class="sn-age-card sn-reveal" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+          <span class="sn-age-card__range">{{ block.settings.age_range }}</span>
+          <h3 class="sn-h3 sn-age-card__title">{{ block.settings.title }}</h3>
+          <p class="sn-age-card__desc">{{ block.settings.description }}</p>
+          <span class="sn-age-card__arrow">→</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-ages__head {
+  max-width: 720px;
+  margin-bottom: var(--sn-space-7);
+}
+.sn-ages__lead { margin-top: var(--sn-space-3); }
+.sn-ages__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sn-space-4);
+}
+.sn-age-card {
+  display: grid;
+  gap: var(--sn-space-2);
+  padding: var(--sn-space-6);
+  background: var(--sn-card);
+  border-radius: var(--sn-radius-lg);
+  color: var(--sn-ink);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--sn-dur) var(--sn-ease),
+              box-shadow var(--sn-dur) var(--sn-ease);
+  min-height: 240px;
+}
+.sn-age-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sn-shadow-lift);
+}
+.sn-age-card__range {
+  font-family: var(--sn-font-display);
+  font-size: 3rem;
+  color: var(--sn-accent);
+  line-height: 1;
+}
+.sn-age-card__title { margin-top: var(--sn-space-2); }
+.sn-age-card__desc {
+  color: var(--sn-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.sn-age-card__arrow {
+  position: absolute;
+  right: var(--sn-space-5);
+  bottom: var(--sn-space-5);
+  font-size: 1.5rem;
+  color: var(--sn-ink-muted);
+  transition: transform var(--sn-dur) var(--sn-ease);
+}
+.sn-age-card:hover .sn-age-card__arrow { transform: translateX(6px); color: var(--sn-accent); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Reading ages",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Scheme",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "surface", "label": "Peach" },
+        { "value": "ink", "label": "Ink" }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Browse"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find a book by age"
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead",
+      "default": "Every age gets the kind of story it needs — from chewable board books to first chapter reads."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "age",
+      "name": "Age band",
+      "settings": [
+        {
+          "type": "text",
+          "id": "age_range",
+          "label": "Age range (large display)",
+          "default": "0–2"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "First touches"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Board books that survive the tasting and reward the staring."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Reading ages",
+      "blocks": [
+        { "type": "age" },
+        { "type": "age", "settings": { "age_range": "3–5", "title": "Read alouds", "description": "Picture books with rhythm built for bedtime." } },
+        { "type": "age", "settings": { "age_range": "6–8", "title": "Early readers", "description": "Just enough text to feel like a chapter. Lots of pictures." } },
+        { "type": "age", "settings": { "age_range": "9–12", "title": "Middle grade", "description": "First novels with characters they'll re-meet at 25." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

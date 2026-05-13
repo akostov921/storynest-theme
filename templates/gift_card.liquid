@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gift card — {{ shop.name }}</title>
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+</head>
+<body class="template-giftcard">
+  <main class="sn-page sn-page--narrow sn-section">
+    <header style="text-align:center; margin-bottom: 2rem;">
+      <span class="sn-eyebrow">Storynest</span>
+      <h1 class="sn-display" style="font-size:clamp(2.5rem,6vw,4.5rem);">Gift card</h1>
+    </header>
+    <div class="sn-gift" style="background:var(--sn-surface); padding:2rem; border-radius:var(--sn-radius-lg); text-align:center;">
+      <p class="sn-eyebrow">Value</p>
+      <p class="sn-display" style="font-size:4rem; color:var(--sn-accent);">{{ gift_card.balance | money_without_trailing_zeros }}</p>
+      <p style="margin-top:1rem;"><strong>Code:</strong> <code style="background:#fff;padding:0.5rem 1rem;border-radius:4px;letter-spacing:0.08em;">{{ gift_card.code | format_code }}</code></p>
+      {%- if gift_card.expires_on -%}
+        <small>Expires {{ gift_card.expires_on | date: '%B %-d, %Y' }}</small>
+      {%- endif -%}
+      <p style="margin-top:1.5rem;">
+        <a class="sn-btn sn-btn--primary" href="{{ shop.url }}">Pick a book</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

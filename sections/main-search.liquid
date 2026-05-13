@@ -1,0 +1,65 @@
+<section class="sn-search sn-section" data-section-id="{{ section.id }}">
+  <div class="sn-page">
+    <header class="sn-search__head">
+      <span class="sn-eyebrow">Search</span>
+      <h1 class="sn-h1">
+        {%- if search.performed -%}
+          Results for "{{ search.terms | escape }}"
+        {%- else -%}
+          Search the shelf
+        {%- endif -%}
+      </h1>
+      <form action="{{ routes.search_url }}" method="get" class="sn-search__form">
+        <label class="sn-visually-hidden" for="q">Search</label>
+        <input id="q" type="search" name="q" value="{{ search.terms | escape }}" class="sn-input" placeholder="{{ 'general.search.placeholder' | t }}" autofocus>
+        <button class="sn-btn sn-btn--primary" type="submit">{{ 'general.search.submit' | t }}</button>
+      </form>
+    </header>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <div class="sn-search__grid">
+          {%- paginate search.results by 24 -%}
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- else -%}
+                <a class="sn-search__item" href="{{ item.url }}">
+                  <small class="sn-eyebrow">{{ item.object_type }}</small>
+                  <strong>{{ item.title }}</strong>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endpaginate -%}
+        </div>
+      {%- else -%}
+        <p class="sn-search__none">{{ 'general.search.no_results_html' | t: terms: search.terms }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-search__head { display: grid; gap: var(--sn-space-4); margin-bottom: var(--sn-space-7); max-width: 720px; }
+.sn-search__form { display: grid; grid-template-columns: 1fr auto; gap: var(--sn-space-2); }
+.sn-search__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.sn-search__item {
+  padding: var(--sn-space-4);
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-radius);
+  text-decoration: none;
+  color: inherit;
+  display: grid;
+  gap: var(--sn-space-1);
+}
+@media (max-width: 1100px) { .sn-search__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px)  { .sn-search__grid { grid-template-columns: repeat(2, 1fr); } }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Search", "tag": "section" }
+{% endschema %}

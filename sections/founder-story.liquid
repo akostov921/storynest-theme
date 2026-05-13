@@ -1,0 +1,145 @@
+<section class="sn-founder sn-section sn-scheme--{{ section.settings.scheme | default: 'cream' }}" data-section-id="{{ section.id }}">
+  <div class="sn-page sn-founder__grid">
+    <div class="sn-founder__copy sn-reveal">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="sn-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="sn-h2 sn-founder__heading">{{ section.settings.heading | default: 'Hand-picked by humans, not bestseller lists.' }}</h2>
+      <div class="sn-founder__body">{{ section.settings.copy }}</div>
+      <div class="sn-founder__signature">
+        {%- if section.settings.sig_name != blank -%}
+          <span class="sn-founder__sig-name">{{ section.settings.sig_name }}</span>
+        {%- endif -%}
+        {%- if section.settings.sig_role != blank -%}
+          <small class="sn-founder__sig-role">{{ section.settings.sig_role }}</small>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.cta_link != blank -%}
+        <a class="sn-btn sn-btn--ghost sn-founder__cta" href="{{ section.settings.cta_link }}">
+          {{ section.settings.cta_text | default: 'How we choose' }}
+        </a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.image != blank -%}
+      <div class="sn-founder__img sn-reveal">
+        {{ section.settings.image | image_url: width: 800 | image_tag:
+            class: 'sn-founder__img-el',
+            loading: 'lazy',
+            widths: '480,720,800,1200',
+            sizes: '(min-width: 900px) 40vw, 90vw',
+            alt: section.settings.sig_name | escape }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.sn-founder__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.sn-founder__copy { display: grid; gap: var(--sn-space-4); max-width: 56ch; }
+.sn-founder__heading { letter-spacing: -0.015em; }
+.sn-founder__body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--sn-ink-soft);
+}
+.sn-founder__body p { margin-bottom: var(--sn-space-3); }
+.sn-founder__body p:last-child { margin-bottom: 0; }
+.sn-founder__signature {
+  display: grid;
+  gap: var(--sn-space-1);
+  margin-top: var(--sn-space-2);
+}
+.sn-founder__sig-name {
+  font-family: var(--sn-font-hand);
+  font-size: 1.75rem;
+  color: var(--sn-accent);
+}
+.sn-founder__sig-role {
+  color: var(--sn-ink-muted);
+  font-size: var(--sn-fs-sm);
+}
+.sn-founder__cta { justify-self: start; margin-top: var(--sn-space-2); }
+.sn-founder__img-el {
+  width: 100%;
+  border-radius: var(--sn-radius-lg);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+@media (max-width: 880px) {
+  .sn-founder__grid { grid-template-columns: 1fr; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Founder story",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Scheme",
+      "options": [
+        { "value": "cream", "label": "Cream" },
+        { "value": "surface", "label": "Peach" },
+        { "value": "secondary", "label": "Forest" }
+      ],
+      "default": "cream"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "About"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Hand-picked by humans, not bestseller lists."
+    },
+    {
+      "type": "richtext",
+      "id": "copy",
+      "label": "Copy",
+      "default": "<p>I started Storynest after spending five years as a children's librarian and realising the same books kept making children pull a parent's sleeve. None of them were in the algorithm.</p><p>Every book here gets read aloud, twice, before it makes the shelf. Many don't. The ones that do tend to stay.</p>"
+    },
+    {
+      "type": "text",
+      "id": "sig_name",
+      "label": "Signature name",
+      "default": "Anna Mendez"
+    },
+    {
+      "type": "text",
+      "id": "sig_role",
+      "label": "Signature role",
+      "default": "Founder & Curator"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA text",
+      "default": "How we choose"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    }
+  ],
+  "presets": [
+    { "name": "Founder story" }
+  ]
+}
+{% endschema %}

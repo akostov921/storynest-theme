@@ -1,0 +1,40 @@
+<article class="sn-article sn-section" data-section-id="{{ section.id }}">
+  <div class="sn-page sn-page--narrow">
+    <header class="sn-article__head">
+      <span class="sn-eyebrow">{{ article.published_at | date: '%B %-d, %Y' }}</span>
+      <h1 class="sn-display sn-article__title">{{ article.title }}</h1>
+      {%- if article.user.first_name -%}
+        <p class="sn-article__byline">By <em>{{ article.user.first_name }} {{ article.user.last_name }}</em></p>
+      {%- endif -%}
+    </header>
+    {%- if article.image -%}
+      {{ article.image | image_url: width: 1400 | image_tag:
+          class: 'sn-article__hero',
+          loading: 'eager',
+          widths: '720,1000,1400,1800',
+          alt: article.title | escape }}
+    {%- endif -%}
+    <div class="sn-article__body">{{ article.content }}</div>
+  </div>
+</article>
+
+{% stylesheet %}
+.sn-article__head { display: grid; gap: var(--sn-space-3); margin-bottom: var(--sn-space-5); text-align: left; }
+.sn-article__title { font-size: clamp(2rem, 3vw + 0.5rem, 3.5rem); line-height: 1.1; }
+.sn-article__byline { color: var(--sn-ink-soft); font-size: var(--sn-fs-sm); }
+.sn-article__hero { width: 100%; border-radius: var(--sn-radius); margin-bottom: var(--sn-space-6); }
+.sn-article__body { font-size: 1.0625rem; line-height: 1.7; color: var(--sn-ink-soft); }
+.sn-article__body p { margin-bottom: var(--sn-space-4); }
+.sn-article__body h2, .sn-article__body h3 {
+  font-family: var(--sn-font-display);
+  color: var(--sn-ink);
+  margin-top: var(--sn-space-5);
+  margin-bottom: var(--sn-space-3);
+}
+.sn-article__body img { border-radius: var(--sn-radius); margin-block: var(--sn-space-4); }
+.sn-article__body a { color: var(--sn-accent); }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Article", "tag": "article" }
+{% endschema %}
